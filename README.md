@@ -2,14 +2,15 @@
 
 A simple Python tool to track Purdue Dining Dollar spending throughout the semester.
 
-If you're on a meal plan and want to know how much you’ve spent, how much you have left, and whether you're burning through your Dining Dollars too quickly, this project is for you. Instead of manually tracking everything, just enter your spending and let the program handle the math.
+If you're on a meal plan and want to know how much you’ve spent, how much you have left, and whether you're burning through your Dining Dollars too quickly, this project is for you. Instead of manually tracking everything, just log your spending and let the program handle the math.
 
 ## Features
 
 - **Track spending:** Log Dining Dollar transactions and save them locally.
 - **Compare against an ideal budget:** See how much you're ahead of or behind the ideal spending pace based on the time elapsed in the semester.
 - **Visualize spending:** Generate a graph comparing your remaining balance against an ideal spending trajectory.
-- **Automation and Persistence:** Automatically get and save the semester you're in based on the date, prompt and save the meal plan you're on, and save transactions to a json.
+- **Automation and persistence:** Automatically get and save the semester you're in based on the date, prompt and save the meal plan you're on, and save transactions to a json.
+- **Continuity for spring semester:** When `transactions.json` has data for the fall semester but your current date corresponds to the spring semester, the program clears all transactions and saves the new start amount that is carried over for spring.
 
 ## Built With
 
@@ -55,7 +56,7 @@ When you run the program, it will guide you through setting up your tracking dat
 2. **Select your meal plan:** Choose your Purdue meal plan so the program can save your initial Dining Dollar amount.
 3. **Enter a transaction:** Input the amount you just spent. To instead skip right to the statistics, input letters or an invalid number to proceed.
 4. **Review your stats:** Check your total spending, remaining balance, budget progress, and recommended weekly spending.
-5. **Check the graph:** Once you have transactions on multiple dates, a graph displays your remaining balance over time against the ideal spending line.
+5. **Check the graph:** Once you have transactions from multiple dates, a graph displays your spending over the course of the semester as well as the optimal spending line and your spending regression.
 
 ### Example Output
 
@@ -84,7 +85,7 @@ The program uses the following Dining Dollar amounts for each mealplan:
 | 80 Block | $267.50 |
 | 50 Block | $267.50 |
 
-These values are configured in `calculations.py` and can be updated if the plan amounts change.
+These values are configured in `calculations.py` and can be updated if the plan amounts ever change.
 
 ## How It Works
 
@@ -123,7 +124,7 @@ For example:
 
 Each transaction amount corresponds to a date at the same index in the respective lists.
 
-**Note:** Keep a backup of `transactions.json` if you want to preserve your spending history. The program writes updates directly to this file.
+**Note:** Keep a backup of `transactions.json` if you want to preserve your spending history. The program writes new transactions directly to this file and clears it when carrying over to the spring semester.
 
 ## Future Improvements
 
