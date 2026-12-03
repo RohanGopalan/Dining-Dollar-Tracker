@@ -68,6 +68,7 @@ def main():
 
     # if user inputs valid number,
     # add transaction to data and save to file
+    # otherwise, skip to statistics and graph
     try:
         amount = float(amount)
         if amount <= 0 or amount > data["start_amount"] - total_spent(data["amounts_spent"]):
