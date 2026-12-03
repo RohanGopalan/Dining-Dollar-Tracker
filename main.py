@@ -1,12 +1,15 @@
 from datetime import date
 
-from calculations import calc_stats, get_amount_spent_in_past_week, get_start_amount_from_plan, set_semester, total_spent
-from data import add_start_amount, add_transact, load_data
+from freezegun import freeze_time
+
+from calculations import calc_stats, get_amount_spent_in_past_week, get_start_amount_from_plan, set_semester, set_start_amount, total_spent
+from data import add_start_amount, add_transact, load_data, spring_semester
 from graph import graph_data
 
 import sys
 
 
+@freeze_time("2027-01-15")
 def main():
 
     # load data to begin with
@@ -15,17 +18,18 @@ def main():
 
     # variables for readability in conditions
     month = today_date.month
-    semester = data["semester"]
 
     current_semester = "Fall" if month >= 8 else "Spring" if month <= 5 else None
 
     # if semester truthy (not empty string), check if it matches current month and set dates if it does
-    if semester:
-        if current_semester and semester != current_semester:
-            # TODO could mimic semester here or prompt user to clear data and start over
-            sys.exit(f"Error: Current month does not match saved semester ({semester}).")
+    if data["semester"]:
+        if current_semester and data["semester"] == "Fall" and current_semester == "Spring":
 
-        set_semester(today_date, semester=semester)
+            new_start_amount = 2 * data["start_amount"] - total_spent(data["amounts_spent"])
+            data = spring_semester(new_start_amount, data)
+            set_start_amount(new_start_amount)
+
+        set_semester(today_date, semester=data["semester"])
 
     # if semester is unsaved, set semester according to current month and save it
     else:

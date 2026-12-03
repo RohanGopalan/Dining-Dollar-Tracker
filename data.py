@@ -78,3 +78,17 @@ def add_semester(semester, data):
         print(f"{semester} semester saved!")
 
     return data
+
+def spring_semester(amount, data):
+    amount_left = data["start_amount"] - sum(data["amounts_spent"])
+
+    data["semester"] = "Spring"
+    data["start_amount"] = amount
+    data["amounts_spent"] = []
+    data["dates"] = []
+
+    with open(FILE_NAME, "w") as file:
+        json.dump(data, file, indent=4)
+        print(f"Spring semester saved with ${amount_left:.2f} carried over!")
+
+    return data
