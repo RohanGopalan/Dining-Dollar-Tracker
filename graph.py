@@ -6,8 +6,8 @@ import numpy as np
 from numpy.polynomial import Polynomial as P
 
 from calculations import get_lists_for_plotting, get_start_end
-import calculations as cal
 
+NUM_DATE_TICKS = 20
 
 def graph_data(data):
 
@@ -21,17 +21,20 @@ def graph_data(data):
     start_end = get_start_end()
 
 
-    # calculate days since start for each date to be used in spending trendline
-    days_since_start = ( dates.astype("datetime64[D]") - np.datetime64(start_end[0]) ).astype(int)
+    # if there are 4 or more data points, show the spending trendline
+    if len(dates) >= 4:
 
-    # creates LSRL of spending anchored at the start amount
-    spending_trend = anchored_lsrl(data["start_amount"], days_since_start, amnt_remaining)
-    
-    # tuple for min and max x values for spending trendline
-    days_in_sem = (0, (start_end[1] - start_end[0]).days)
-
-    # plot spending trendline as orange and half opacity
-    axs.plot(start_end, spending_trend(days_in_sem), color="#ff7f0e", alpha=0.5, label="Spending Trendline")
+        # calculate days since start for each date to be used in spending trendline
+        days_since_start = ( dates.astype("datetime64[D]") - np.datetime64(start_end[0]) ).astype(int)
+        
+        # creates LSRL of spending anchored at the start amount
+        spending_trend = anchored_lsrl(data["start_amount"], days_since_start, amnt_remaining)
+        
+        # tuple for min and max x values for spending trendline
+        days_in_sem = (0, (start_end[1] - start_end[0]).days)
+        
+        # plot spending trendline as orange and half opacity
+        axs.plot(start_end, spending_trend(days_in_sem), color="#ff7f0e", alpha=0.5, label="Spending Trendline")
 
 
     # plot date on x axis and amount spent subtracted from start amount on y axis
@@ -49,8 +52,7 @@ def graph_data(data):
     axs.axvline(x=date.today(), color='r', linestyle=':', alpha=0.5, label="Current Date")
 
     # specifies how many days are between each x tick
-    # 30 is the number of x ticks
-    dates_interval = round((start_end[1] - start_end[0]).days / 30)
+    dates_interval = round((start_end[1] - start_end[0]).days / NUM_DATE_TICKS)
 
     # rotate date labels on x axis so they don't overlap
     fig.autofmt_xdate()

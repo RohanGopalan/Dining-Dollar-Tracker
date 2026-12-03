@@ -14,6 +14,7 @@ def load_data():
     # error checking if the file exists
     if not os.path.exists(FILE_NAME):
         
+        # if it doesn't exist, make it the default file and return it
         with open(FILE_NAME, "w") as file:
             json.dump(DEFAULT_FILE, file, indent=4)
             print("Created transactions.json file...")
@@ -27,14 +28,6 @@ def load_data():
             data = json.load(file)
             set_start_amount(data["start_amount"])
             return data
-
-# sort transactions by date and return as list
-# TODO sorting is unnecessary bc data is appended chronologically
-def get_sorted_transactions(data):
-    dates = np.asarray(data["dates"])
-    amounts = np.asarray(data["amounts_spent"])
-    indices = np.argsort(dates.astype("datetime64[D]"))
-    return dates[indices], amounts[indices]
 
 # adds amount spent and date to data dictionary, then rewrites file
 def add_transact(data, amount, date_today):

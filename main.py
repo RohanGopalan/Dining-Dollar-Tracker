@@ -1,6 +1,6 @@
 from datetime import date
 
-from freezegun import freeze_time
+# from freezegun import freeze_time
 
 from calculations import calc_stats, get_amount_spent_in_past_week, get_start_amount_from_plan, set_semester, set_start_amount, total_spent
 from data import add_start_amount, add_transact, load_data, spring_semester
@@ -8,8 +8,8 @@ from graph import graph_data
 
 import sys
 
-
-@freeze_time("2027-01-15")
+# this is just to test the program's spring semester continuity
+# @freeze_time("2027-01-15")
 def main():
 
     # load data to begin with
