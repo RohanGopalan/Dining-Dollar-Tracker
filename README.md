@@ -129,7 +129,7 @@ Each transaction amount corresponds to a date at the same index in the respectiv
 
 Some things I'd like to add or improve:
 
-- [ ] Handle continuity between semesters without needing to manually clear transactions and add a starting amount
+- [x] Handle continuity between semesters without needing to manually clear transactions and add a starting amount
 - [ ] Add the ability to edit or remove previous transactions, likely in a GUI.
 - [ ] Improve the graph with additional spending statistics and visualizations.
 
